@@ -40,13 +40,12 @@ jobs:
         name: Build Next.js Application
         runs-on: ubuntu-latest
         needs: ["QualityCheck"]
+        permissions:
+            # the deploy step pushes the built site to the gh-pages branch
+            contents: write
         steps:
             - name: Checkout
               uses: actions/checkout@v7
-              with:
-                  # the deploy step has to push with DEPLOY_TOKEN, and the
-                  # read-only token kept by checkout would take priority over it
-                  persist-credentials: false
             - name: Setup Node
               uses: actions/setup-node@v7
               with:
@@ -60,4 +59,3 @@ jobs:
               uses: JamesIves/github-pages-deploy-action@v4
               with:
                   folder: build
-                  token: ${{ secrets.DEPLOY_TOKEN }}
