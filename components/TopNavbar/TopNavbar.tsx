@@ -17,7 +17,7 @@ export function TopNavbar() {
 				spacing={2}
 				sx={styles.content}
 			>
-				<IconButton onClick={() => toggleSidebar()}>
+				<IconButton aria-label="Open menu" onClick={() => toggleSidebar()}>
 					<SvgIcon fontSize="small">
 						<Bars3Icon color="white" />
 					</SvgIcon>

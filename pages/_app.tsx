@@ -5,30 +5,29 @@ import Head from "next/head";
 
 import { Provider } from "../components/Provider";
 
+const description =
+	"Ken Yip is a Senior Software Engineer building web, mobile and cloud applications in fintech and e-commerce, with React Native, Node.js and AWS.";
+
 export default function App({ Component, pageProps }: AppProps) {
 	return (
 		<>
 			<Head>
-				<meta
-					name="viewport"
-					content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-				/>
+				<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 			</Head>
 			<NextSeo
 				title="Ken Yip - Stay Hungry Stay Foolish"
-				description="Hello. I am a Full Stack Developer. Hands on experience on popular frameworks/tools including Node.js, NextJs, ReactJS etc. Looking for accepting new challenges and keep improving myself."
+				description={description}
 				canonical="https://kenyip.cc"
 				openGraph={{
 					title: "Ken Yip - Stay Hungry Stay Foolish",
-					description:
-						"Hello. I am a Full Stack Developer. Hands on experience on popular frameworks/tools including Node.js, NextJs, ReactJS etc. Looking for accepting new challenges and keep improving myself.",
-					url: "https://kenyipp.github.io",
+					description,
+					url: "https://kenyip.cc",
 					type: "profile",
 					images: [
 						{
-							url: "https://kenyipp.github.io/favicon.svg",
-							width: 512,
-							height: 512,
+							url: "https://kenyip.cc/og-image.png",
+							width: 1200,
+							height: 630,
 							alt: "Ken Yip",
 						},
 					],
@@ -39,11 +38,12 @@ export default function App({ Component, pageProps }: AppProps) {
 						gender: "male",
 					},
 				}}
+				twitter={{ cardType: "summary_large_image" }}
 			/>
 			<SocialProfileJsonLd
 				type="Person"
 				name="Ken Yip"
-				url="https://kenyipp.github.io"
+				url="https://kenyip.cc"
 				sameAs={[
 					"https://www.facebook.com/ken2026",
 					"https://github.com/kenyipp",

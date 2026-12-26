@@ -30,9 +30,10 @@ export const Sidebar = ({ onSidebarItemClick }: SidebarProps) => {
 	});
 
 	const onButtonClick = async ({ tag }: { tag: string }) => {
-		router.push({ pathname: router.pathname, query: { tag } }, undefined, {
+		router.replace({ pathname: router.pathname, query: { tag } }, undefined, {
 			shallow: true,
 		});
+		closeSidebar();
 		onSidebarItemClick({ tag });
 	};
 
@@ -41,10 +42,8 @@ export const Sidebar = ({ onSidebarItemClick }: SidebarProps) => {
 			anchor="left"
 			open={isSidebarOpen}
 			sx={{
-				display: "block",
-				[`@media (max-width: ${theme.breakpoints.values.md}px)`]: {
-					display: typeof window === "undefined" ? "none !important" : "block",
-				},
+				// the static html always has the permanent sidebar, hide it on mobile
+				display: { xs: isLargeScreenOrAbove ? "none" : "block", md: "block" },
 			}}
 			variant={isLargeScreenOrAbove ? "permanent" : "temporary"}
 			PaperProps={{ sx: styles.paper }}
@@ -52,11 +51,11 @@ export const Sidebar = ({ onSidebarItemClick }: SidebarProps) => {
 		>
 			<Box sx={styles.siteTitleBlock}>
 				<Avatar alt="Ken Yip" src="/icon.jpg" sx={styles.avatar} />
-				<Typography sx={styles.siteTitle} variant="h1">
+				<Typography component="p" sx={styles.siteTitle} variant="h1">
 					Ken Yip
 				</Typography>
-				<Typography sx={styles.siteSubtitle} variant="subtitle1">
-					Full Stack Developer
+				<Typography component="p" sx={styles.siteSubtitle} variant="subtitle1">
+					Senior Software Engineer
 				</Typography>
 			</Box>
 			<Stack component="ul" spacing={0.5} sx={styles.list}>
@@ -92,22 +91,39 @@ export const Sidebar = ({ onSidebarItemClick }: SidebarProps) => {
 				spacing={1}
 				mt={3}
 			>
-				<IconButton href="https://github.com/kenyipp" target="_blank">
+				<IconButton
+					aria-label="GitHub"
+					href="https://github.com/kenyipp"
+					target="_blank"
+				>
 					<GitHub fontSize="small" />
 				</IconButton>
 				<IconButton
+					aria-label="LinkedIn"
 					href="https://www.linkedin.com/in/yip-ken-70723413b"
 					target="_blank"
 				>
 					<LinkedIn fontSize="small" />
 				</IconButton>
-				<IconButton href="https://twitter.com/kenyipcc" target="_blank">
+				<IconButton
+					aria-label="Twitter"
+					href="https://twitter.com/kenyipcc"
+					target="_blank"
+				>
 					<Twitter fontSize="small" />
 				</IconButton>
-				<IconButton href="https://www.facebook.com/ken2026" target="_blank">
+				<IconButton
+					aria-label="Facebook"
+					href="https://www.facebook.com/ken2026"
+					target="_blank"
+				>
 					<Facebook fontSize="small" />
 				</IconButton>
-				<IconButton href="mailto:ken20206@gmail.com" target="_blank">
+				<IconButton
+					aria-label="Email"
+					href="mailto:ken20206@gmail.com"
+					target="_blank"
+				>
 					<Mail fontSize="small" />
 				</IconButton>
 			</Stack>

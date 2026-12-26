@@ -6,6 +6,10 @@ export const useStyles = () => {
 	const pageContainer: SxProps = {
 		mb: 2,
 		backgroundColor: theme.palette.background.paper,
+		// keeps the title clear of the sticky top bar on mobile
+		[`@media (max-width: ${theme.breakpoints.values.md}px)`]: {
+			scrollMarginTop: "64px",
+		},
 	};
 
 	const pageTitle: SxProps = {

@@ -8,13 +8,20 @@ import {
 	TimelineSeparator,
 	timelineOppositeContentClasses,
 } from "@mui/lab";
-import { Link, List, ListItem, ListItemText, Typography } from "@mui/material";
-import moment from "moment";
+import {
+	Chip,
+	Link,
+	List,
+	ListItem,
+	ListItemText,
+	Typography,
+} from "@mui/material";
 
 import { PageSection } from "../PageSection";
-import { useWorkingExperience } from "./utils";
+import type { WorkingExperienceProps } from "./types";
+import { formatDuration, formatMonth, useWorkingExperience } from "./utils";
 
-export function WorkingExperience() {
+export function WorkingExperience({ today }: WorkingExperienceProps) {
 	const items = useWorkingExperience();
 	return (
 		<PageSection title="Working Experience" tag="working-experience">
@@ -26,20 +33,14 @@ export function WorkingExperience() {
 				}}
 			>
 				{items.map((workExperience, index) => {
-					const from = moment(workExperience.from, "YYYY-MM").format(
-						"MMMM YYYY",
-					);
+					const from = formatMonth(workExperience.from);
 					const to = workExperience.to
-						? moment(workExperience.to, "YYYY-MM").format("MMMM YYYY")
+						? formatMonth(workExperience.to)
 						: "Present";
-					const duration = moment.duration(
-						(workExperience.to
-							? moment(workExperience.to, "YYYY-MM")
-							: moment()
-						).diff(moment(workExperience.from, "YYYY-MM")),
-					);
-					const durationYears = duration.years();
-					const durationMonths = duration.months();
+					const duration = formatDuration({
+						from: workExperience.from,
+						to: workExperience.to ?? today,
+					});
 					return (
 						<TimelineItem key={workExperience.company}>
 							<TimelineOppositeContent>
@@ -55,17 +56,14 @@ export function WorkingExperience() {
 								<Typography color="text.secondary">
 									{from} - {to}
 								</Typography>
-								<Typography color="text.secondary">
-									{durationYears > 0 && `${durationYears} years `}
-									{durationMonths} months
-								</Typography>
+								<Typography color="text.secondary">{duration}</Typography>
 							</TimelineOppositeContent>
 							<TimelineSeparator>
 								<TimelineDot color={index === 0 ? "success" : "info"} />
 								<TimelineConnector />
 							</TimelineSeparator>
 							<TimelineContent>
-								<Typography variant="h6" component="span">
+								<Typography variant="h6" component="h3">
 									{workExperience.title}
 								</Typography>
 								<List>
@@ -74,12 +72,23 @@ export function WorkingExperience() {
 											<ListItemText primary={description} />
 										</ListItem>
 									))}
-									<ListItem>
-										<ListItemText
-											primary={`Tech stack: ${workExperience.techStacks.join(
-												", ",
-											)}`}
-										/>
+									<ListItem
+										aria-label="Tech stack"
+										sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}
+									>
+										{workExperience.techStacks.map((tech) => (
+											<Chip
+												key={tech}
+												label={tech}
+												size="small"
+												variant="outlined"
+												sx={{
+													color: "primary.light",
+													borderColor: "divider",
+													backgroundColor: "rgba(247, 144, 9, 0.08)",
+												}}
+											/>
+										))}
 									</ListItem>
 								</List>
 							</TimelineContent>

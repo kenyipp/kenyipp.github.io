@@ -62,7 +62,7 @@ export function EducationsAndAwards() {
 								<TimelineConnector />
 							</TimelineSeparator>
 							<TimelineContent>
-								<Typography variant="h6" component="h6" sx={{ mb: 1 }}>
+								<Typography variant="h6" component="h4" sx={{ mb: 1 }}>
 									Bachelor of Engineering in Information Engineering
 								</Typography>
 								<Typography variant="body2" component="p">

@@ -29,7 +29,7 @@
 		"importHelpers": false,
 		"incremental": true,
 		"isolatedModules": true,
-		"jsx": "preserve",
+		"jsx": "react-jsx",
 		"lib": ["dom", "dom.iterable", "esnext"],
 		"module": "esnext",
 		"noEmit": true,
@@ -84,7 +84,7 @@
 		"target": "es5",
 		// Set the type of error to unknown
 		"useUnknownInCatchVariables": true,
-		"moduleResolution": "node"
+		"moduleResolution": "bundler"
 	},
 	"display": "Default",
 	"exclude": [

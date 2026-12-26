@@ -1,3 +1,33 @@
+const monthFormatter = new Intl.DateTimeFormat("en", {
+	month: "long",
+	year: "numeric",
+	timeZone: "UTC",
+});
+
+// "2023-07" is read as midnight UTC, so it is formatted in UTC as well
+export const formatMonth = (month: string) =>
+	monthFormatter.format(new Date(month));
+
+const toMonthCount = (date: string) => {
+	const [year, month] = date.split("-").map(Number);
+	return (year ?? 0) * 12 + (month ?? 0);
+};
+
+const pluralize = (count: number, unit: string) =>
+	`${count} ${unit}${count === 1 ? "" : "s"}`;
+
+export const formatDuration = ({ from, to }: { from: string; to: string }) => {
+	const totalMonths = toMonthCount(to) - toMonthCount(from);
+	const years = Math.floor(totalMonths / 12);
+	const months = totalMonths % 12;
+	return [
+		years > 0 && pluralize(years, "year"),
+		(months > 0 || years === 0) && pluralize(months, "month"),
+	]
+		.filter(Boolean)
+		.join(" ");
+};
+
 export const useWorkingExperience = () => [
 	{
 		title: "Senior Software Engineer",
@@ -6,24 +36,36 @@ export const useWorkingExperience = () => [
 		from: "2023-07",
 		to: null,
 		descriptions: [
-			"Refactored and optimized a legacy application by implementing extensive test coverage, enhancing backend and frontend performance. Rewrote outdated logic, upgraded React Native and associated modules, and decommissioned unused services while rewriting broken legacy programs.",
-			"Collaborated closely with Customer Support and FinOps teams to streamline workflows, increasing efficiency through enhancements and new program development tailored to their operational needs.Refactored and upgraded the existing React Native application to improve user experience and code maintainability.",
-			"Consolidated multiple outdated admin portals into a single, robust admin platform with access management based on role permissions, providing a more secure and user-friendly interface.",
-			"Established a deployment structure using a monorepo with TurboRepo for managing Lambda functions, defined a strategy for database mock-ups in unit tests, and provided CDK deployment examples to support maintainable, modular development.",
+			"Unified self-directed investing (Mogo Trade) and managed investing (Moka) into one app with a single login, building the shared user service and the migration of existing members.",
+			"Build features on that platform, from the React Native app to the backend services, including portfolio performance analytics and market insights.",
+			"Keep the mobile app healthy: React Native and Expo upgrades, faster screen loading, end-to-end tests with Maestro, and error and session monitoring.",
+			"Design and run AWS infrastructure with CDK, using Lambda, ECS, Step Functions and event-driven messaging, with CI/CD pipelines for new services.",
+			"Develop AI features on Amazon Bedrock, and set up shared engineering standards and AI-assisted code review across the team's repositories.",
+			"Modernized legacy systems: rewrote broken programs, retired unused services and consolidated several admin portals into one with role-based access.",
+			"Work closely with Customer Support and FinOps to turn their operational needs into tools and automated workflows.",
 		],
 		techStacks: [
 			"Node.js",
-			"Next.js",
+			"TypeScript",
 			"React Native",
-			"Typescript",
-			"MongoDb",
-			"Github Action",
+			"Expo",
+			"Next.js",
+			"PostgreSQL",
+			"MongoDB",
+			"Redis",
+			"Lambda",
+			"ECS",
+			"Step Functions",
+			"SQS",
+			"DynamoDB",
+			"Amazon Bedrock",
+			"AWS CDK",
 			"Jest",
-			"Design Pattern",
-			"AWS Services (Aws Lambda, DynamoDb, SQS, ECS, CDK, etc)",
+			"Maestro",
+			"GitHub Actions",
 			"Bitrise",
 			"Sentry",
-			"DataDog",
+			"Datadog",
 		],
 	},
 	{
@@ -35,18 +77,22 @@ export const useWorkingExperience = () => [
 		descriptions: [
 			"Designed and developed backend services and an admin portal for a job-matching application, enhancing functionality and ease of use.",
 			"Contributed to refactoring legacy code by writing well-structured test cases to ensure code quality and reliability.",
-			"Solely gathered insights from the outgoing developer, analyzed the source code, and created detailed documentation covering the entire project architecture, database schema, and infrastructure for handover.",
+			"Took over a project single-handedly from the outgoing developer and documented its architecture, database schema and infrastructure for handover.",
 			"Assisted in onboarding the client’s new developer, providing guidance and sharing project knowledge to facilitate a smooth transition.",
 		],
 		techStacks: [
 			"Node.js",
 			"React.js",
-			"Typescript",
-			"MySql",
+			"TypeScript",
+			"MySQL",
 			"BitBucket Pipeline",
 			"Mocha",
 			"Design Pattern",
-			"AWS Services (Aws Lambda, Api Gateway, CloudWatch, CloudFormation, SAM, etc)",
+			"Lambda",
+			"API Gateway",
+			"CloudWatch",
+			"CloudFormation",
+			"SAM",
 			"Agile Methodology",
 		],
 	},
@@ -66,12 +112,14 @@ export const useWorkingExperience = () => [
 		techStacks: [
 			"Node.js",
 			"Next.js",
-			"MySql",
+			"MySQL",
 			"ClickHouse",
 			"Circle CI",
 			"Docker",
 			"Mocha",
-			"AWS Services (Lambda, Api Gateway, DynamoDb, etc.)",
+			"Lambda",
+			"API Gateway",
+			"DynamoDB",
 			"DataDog",
 		],
 	},
@@ -90,10 +138,12 @@ export const useWorkingExperience = () => [
 			"Node.js",
 			"Python",
 			"React.js",
-			"MongoDb",
+			"MongoDB",
 			"Basic AI",
 			"Docker",
-			"AWS Services (Lambda, S3, EC2, etc.)",
+			"Lambda",
+			"S3",
+			"EC2",
 		],
 	},
 	{
@@ -106,6 +156,6 @@ export const useWorkingExperience = () => [
 			"Collaborated with healthcare professionals to design and develop a cross-platform mobile application that generates personalized medical reports based on user-provided data through questionnaires",
 			"Built an intuitive admin portal allowing doctors to create, customize, and manage questionnaires, and configure medical reports tailored to individual patient responses",
 		],
-		techStacks: ["Node.js", "React.js", "Express.js", "Docker", "MongoDb"],
+		techStacks: ["Node.js", "React.js", "Express.js", "Docker", "MongoDB"],
 	},
 ];

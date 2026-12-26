@@ -1,19 +1,13 @@
 /** @type {import('next').NextConfig} */
-const webpack = require("webpack");
-const LodashModuleReplacementPlugin = require("lodash-webpack-plugin");
-
 const nextConfig = {
 	output: "export",
-	webpack(config) {
-		config.plugins.push(
-			new LodashModuleReplacementPlugin(),
-			new webpack.ContextReplacementPlugin(/moment[/\\]locale$/, /(en)/),
-		);
-		return config;
-	},
 	reactStrictMode: true,
-	swcMinify: true,
 	distDir: "build",
+	// without this the server loads mui twice, and part of the page loses the theme
+	bundlePagesRouterDependencies: true,
+	// stops `next dev` from adding an AGENTS.md to the repo
+	agentRules: false,
+	experimental: { agentUpgrade: false },
 };
 
 module.exports = nextConfig;

@@ -153,7 +153,10 @@ export const components: ThemeOptions["components"] = {
 			"*": {
 				boxSizing: "border-box",
 			},
+			// dark scrollbar; browsers that support these ignore the ::-webkit- rules below
 			html: {
+				colorScheme: "dark",
+				scrollbarColor: "rgb(64, 64, 64) rgb(21, 21, 21)",
 				MozOsxFontSmoothing: "grayscale",
 				WebkitFontSmoothing: "antialiased",
 				display: "flex",
@@ -161,6 +164,19 @@ export const components: ThemeOptions["components"] = {
 				height: "100%",
 				minHeight: "100%",
 				width: "100%",
+			},
+			"::-webkit-scrollbar": {
+				width: "0.8rem",
+				height: "0.8rem",
+			},
+			"::-webkit-scrollbar-track, ::-webkit-scrollbar-corner": {
+				background: "rgb(21, 21, 21)",
+			},
+			"::-webkit-scrollbar-thumb": {
+				backgroundClip: "padding-box",
+				backgroundColor: "rgb(64, 64, 64)",
+				border: "2px solid transparent",
+				borderRadius: "0.8rem",
 			},
 			body: {
 				display: "flex",

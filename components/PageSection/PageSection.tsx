@@ -9,7 +9,7 @@ export function PageSection({ tag, title, children }: PageSectionProps) {
 	return (
 		<Box id={tag} sx={styles.pageContainer}>
 			<Box>
-				<Typography component="h1" variant="h1" sx={styles.pageTitle}>
+				<Typography component="h2" variant="h1" sx={styles.pageTitle}>
 					{title}
 				</Typography>
 			</Box>

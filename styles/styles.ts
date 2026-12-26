@@ -12,7 +12,7 @@ export const useStyles = () => {
 	const main: SxProps = {
 		pl: "15px",
 		height: "100%",
-		overflow: "scroll",
+		overflow: "auto",
 		marginLeft: "280px",
 		[`@media (max-width: ${theme.breakpoints.values.md}px)`]: {
 			marginLeft: 0,
@@ -20,8 +20,18 @@ export const useStyles = () => {
 		},
 	};
 
+	const visuallyHidden: SxProps = {
+		position: "absolute",
+		width: "1px",
+		height: "1px",
+		overflow: "hidden",
+		clipPath: "inset(50%)",
+		whiteSpace: "nowrap",
+	};
+
 	return {
 		container,
 		main,
+		visuallyHidden,
 	};
 };
